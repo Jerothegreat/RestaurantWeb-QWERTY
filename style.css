@@ -1,0 +1,763 @@
+/* ===== Google Font Import - Poppins ===== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Lexend+Deca:wght@100..900&family=Lexend:wght@100..900&display=swap');
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+:root{
+    /* ===== Colors ===== */
+    --primary-color: #ffffff;
+    --panel-color: #000000;
+    --background: #EEEE;
+    --hover-color: #FFAA05; 
+    --border-color: #e6e5e5;
+    --toggle-color: #DDD;
+    --title-icon-color: #fff;
+    --text-color: #000; /* Add a variable for text color */
+    
+    /* ====== Transition ====== */
+    --tran-05: all 0.5s ease;
+    --tran-03: all 0.3s ease;
+    --tran-03: all 0.2s ease;
+}
+
+body{
+    min-height: 100vh;
+    background-color: var(--primary-color);
+}
+
+/* === Custom Scroll Bar CSS === */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+    background: var(--hover-color);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #FFAA05;
+}
+
+.dashboard::-webkit-scrollbar-thumb:hover {
+    background: #FFAA05;
+}
+
+  /*Side bar*/
+/* Sidebar styles */
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 250px;
+    padding: 10px 14px;
+    background-color: var(--panel-color);
+    border-right: 1px solid var(--border-color);
+    transition: var(--tran-05);
+}
+nav.close {
+    width: 73px;
+}
+nav header .logo-name {
+    color: var(--hover-color);
+    display: flex;
+    align-items: center;
+    margin-top: 15px;
+}
+nav header .logo-image {
+    display: flex;
+    justify-content: center;
+    min-width: 45px;
+}
+nav header .logo-image img {
+    width: 40px;
+    object-fit: cover;
+}
+nav header .logo-name .logo_name {
+    font-size: 17px;
+    font-weight: 700;
+    font-family: 'Lexend';
+    color: #FFAA05;
+    margin-left: 14px;
+    transition: var(--tran-05);
+}
+
+
+nav.close header .logo_name {
+    opacity: 1;
+    pointer-events: none;
+}
+nav .menu-items {
+    margin-top: 25px;
+    height: calc(100% - 115px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.menu-items li {
+    list-style: none;
+}
+.menu-items li a {
+    display: flex;
+    align-items: center;
+    height: 60px;
+    text-decoration: none;
+    position: relative;
+}
+.nav-links li a:hover:before {
+    content: "";
+    position: absolute;
+    left: -7px;
+    height: 5px;
+    width: 5px;
+    border-radius: 50%;
+    background-color: var(--hover-color);
+}
+.menu-items li a i {
+    font-size: 24px;
+    min-width: 45px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary-color);
+}
+.menu-items li a .link-name {
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--primary-color);
+    transition: var(--tran-05);
+}
+nav.close li .link-user {
+    opacity: 0;
+    pointer-events: none;
+}
+
+nav.close li a .link-name {
+    opacity: 0;
+    pointer-events: none;
+}
+.nav-links li a:hover i,
+.nav-links li a:hover .link-name {
+    color: var(--hover-color);
+    filter: grayscale(25%);
+}
+.nav-links li:first-child a i,
+.nav-links li:first-child a .link-name {
+    color: #FFAA05; /* Set the color of the Dashboard link to #FFAA05 */
+}
+.menu-items .logout-mode li .link-user {
+    color: var(--primary-color);
+    font-size: 18px;
+    font-weight: 400;
+    font-family: 'Inter';
+    transition: var(--tran-05);
+    display: flex; /* Ensure text aligns center horizontally */
+    align-items: center; /* Align text vertically at the center */
+    padding-left: 13px;
+}
+.menu-items .mode {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+}
+.menu-items .mode-toggle {
+    position: absolute;
+    right: 14px;
+    height: 50px;
+    min-width: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+/* Dashboard styles */
+.dashboard {
+    position: relative;
+    left: 250px;
+    background-color: var(--background);
+    min-height: 100vh;
+    width: calc(100% - 250px);
+    padding: 10px 14px;
+    transition: var(--tran-05);
+}
+nav.close ~ .dashboard {
+    left: 73px;
+    width: calc(100% - 73px);
+}
+
+.dashboard .top .header .toggle {
+    position: absolute;
+    top: 9px;
+    left: -40px; /* Adjust the position as needed */
+    height: 25px;
+    width: 25px;
+    background-color: var(--panel-color);
+    color: var(--hover-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    cursor: pointer;
+    transition: var(--tran-05); /* Add transition property */
+    z-index: 1000; /* Adjust the z-index value as needed */
+}
+
+
+
+/* Header */
+.dashboard .top {
+    position: fixed;
+    top: 0;
+    left: 250px;
+    display: flex;
+    width: calc(100% - 250px);
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 14px;
+    background-color: var(--background);
+    transition: var(--tran-05);
+    z-index: 10;
+}
+nav.close ~ .dashboard .top {
+    left: 73px;
+    width: calc(100% - 73px);
+}
+.dashboard .top {
+    display: flex;
+    align-items: center; /* Vertically center items */
+    justify-content: space-between; /* Distribute items horizontally */
+}
+.dashboard .top .sidebar-toggle {
+    font-size: 26px;
+    color: var(--panel-color);
+    cursor: pointer;
+}
+.dashboard .top .header {
+    display: flex;
+    align-items: center; /* Vertically center items */
+    position: relative;
+    height: 45px;
+    width: 100%;
+    margin: 1px 15px;
+}
+.dashboard .top .header .header-greetings {
+    font-size: 20px;
+    font-weight: 600;
+    font-family: 'Lexend Deca';
+}
+
+/*End of Sidebar*/
+
+/*Header*/
+
+.dashboard .top{
+    position: fixed;
+    top: 0;
+    left: 250px;
+    display: flex;
+    width: calc(100% - 250px);
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 14px;
+    background-color: var(--background);
+    transition: var(--tran-05);
+    z-index: 10;
+}
+nav.close ~ .dashboard .top{
+    left: 73px;
+    width: calc(100% - 73px);
+}
+
+.dashboard .top {
+  display: flex;
+  align-items: center; /* Vertically center items */
+  justify-content: space-between; /* Distribute items horizontally */
+}
+
+
+.dashboard .top .sidebar-toggle{
+    font-size: 26px;
+    color: var(--panel-color);
+    cursor: pointer;
+}
+.dashboard .top .header{
+  display: flex;
+  align-items: center; /* Vertically center items */
+    position: relative;
+    height: 45px;
+    width: 100%;
+    margin: 1px 15px;
+}
+
+.dashboard .top .header .header-greetings {
+  font-size: 20px;
+  font-weight: 600;
+  font-family: 'Lexend Deca';
+}
+
+/* End of header*/
+
+/* Body Dashboard*/
+
+.dashboard .dash-content {
+    padding-top: 30px;
+}
+
+.dash-content .title {
+    display: flex;
+    align-items: center;
+    margin: 60px 0 30px 0;
+}
+
+.dash-content .title .text {
+    font-size: 24px;
+    font-weight: 500;
+    font-family: 'Lexend';
+    color: var(--panel-color);
+    margin-left: 10px;
+}
+
+.dash-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Adjust column size */
+    gap: 20px; /* Add gap between grid items */
+}
+
+.dash-content .overview .title .text {
+    font-size: 2em;
+    margin-bottom: 5px;
+}
+
+
+.flex-container {
+    display: grid;
+    grid-template-columns: 1fr 400px 1fr;
+    grid-auto-rows: minmax(100px, auto);
+  
+}
+
+.box {
+    margin: 10px;
+    padding: 15px 20px;
+    background-color: #FFFFFF;
+    border-radius: 12px;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+    transition: var(--tran-05);
+    height: auto;
+    overflow: hidden;
+}
+.flex-container .box-link{
+    text-decoration: none;
+}
+
+
+
+.dash-content .flex-container .box {
+    margin-bottom: 20px;
+}
+
+.flex-container .box .text {
+    margin-top: 5px;
+    font-family: 'Lexend';
+    font-size: 1.5em;
+    font-weight: 600;
+    color: var(--panel-color);
+}
+
+.flex-container .box .bookings-desc {
+    font-family: 'Inter';
+    font-weight: 450;
+    margin-bottom: 20px;
+    padding-top: 8px;
+}
+
+.flex-container .box .bookings-event {
+    background-color: #D9D9D9;
+    display: flex;
+    flex-direction: row;
+    font-family: 'Inter';
+    margin-top: 10px;
+    margin-left: 5px;
+    margin-right: 5px;
+    border-radius: 10px;
+    justify-content: space-around;
+    font-size: 20px;
+    overflow-x: auto; 
+}
+
+.bookings-event a.selection-tab-item {
+    text-decoration: none; /* Removes the underline */
+    color: black;
+    padding: 10px 20px;
+    border-radius: 10px;
+    margin: 5px;
+    cursor: pointer;
+    font-family: 'Inter';
+}
+
+.bookings-event a.selection-tab-item:hover {
+    filter: grayscale(25%);
+    background-color: var(--hover-color);
+}
+
+.bookings-event a.selection-tab-item:last-child {
+    margin-right: 0;
+}
+
+
+.dash-content .activity .activity-data{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+
+
+.activity-data .data{
+    display: flex;
+    flex-direction: column;
+    margin: 0 15px;
+}
+.activity-data .data-title{
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--primary-color);
+}
+.activity-data .data .data-list{
+    font-size: 18px;
+    font-weight: 400;
+    margin-top: 20px;
+    white-space: nowrap;
+    color: var(--text-color);
+}
+
+.box1 {
+    grid-column: 1;
+    
+}
+
+
+/* Set the font family and color for "Users Information" in Box 2 */
+.box2 .bookings-desc {
+    color: black;
+    font-family: 'Inter', sans-serif;
+}
+
+.box2 .bookings-title {
+    color: black;
+    font-family: 'Lexend', sans-serif;
+    font-size: 25px;
+    font-weight: 700;
+    margin-top: 2px;
+}
+
+.box2 {
+    display: flex;
+    flex-direction: column; /* Make the content stack vertically */
+    height: 85%; /* Occupy the full height of the parent container */
+
+}
+
+.box3 {
+    display: flex;
+    flex-direction: column; /* Make the content stack vertically */
+    height: 85%; /* Occupy the full height of the parent container */
+}
+
+.box3 .imgs {
+    max-width: 100%; /* Ensure the image fits within its container */
+    max-height: 80px; /* Set a maximum height for the image */
+    width: auto; /* Allow the width to adjust based on the container */
+    height: auto; /* Allow the height to adjust based on the container */
+    display: block; /* Ensure the image behaves as a block element */
+    margin-top: 20px;
+    margin: 0 auto; /* Center the image horizontally */
+}
+
+
+.box4 {
+        height: auto; /* Let the height adjust according to the content */
+}
+
+.box4 {
+    max-height: 30rem; /* Let the height adjust according to the content */
+}
+
+.box4 table {
+    width: 100%; /* Ensure the table fills the container */
+    border-collapse: collapse; /* Collapse table borders */
+    margin-top: 20px; /* Top margin */
+}
+
+.box4 th,
+.box4 td {
+    padding: 10px; /* Padding for table cells */
+    border-bottom: 1px solid #ddd; /* Bottom border for table cells */
+    text-align: center; /* Align text to the left */
+}
+
+.box4 th {
+    background-color: #f0f0f0; /* Background color for table header */
+    font-weight: bold; /* Bold font weight for table header */
+    color: #333; /* Text color for table header */
+}
+
+.box4 .most {
+    max-height: 200px; /* Limit the height of the content area */
+    padding: 20px; /* Adjust padding as needed */
+    overflow-y: auto; /* Add vertical scrollbar if content exceeds height */
+}
+
+
+.box4 .most {
+    max-height: 213px; /* Limit the height of the content area */
+}
+
+.box4 img {
+    max-width: 100%; /* Ensure the image fits within its container */
+    max-height: 100px; /* Set a maximum height for the image */
+    border-radius: 5px;
+    width: auto; /* Allow the width to adjust based on the container */
+    height: auto; /* Allow the height to adjust based on the container */
+    display: block; /* Ensure the image behaves as a block element */
+    margin: 0 auto; /* Center the image horizontally */
+}
+.box4 .text,
+.box4 .bookings-desc,
+.box4 .most {
+    font-family: 'Inter', sans-serif; /* Change 'Your Font Name' to the desired font */
+    /* Add any other font-related styles here */
+    color: #000;
+}
+
+
+
+.box5 {
+    grid-column: 1; /* Adjust grid column */
+    height: 85%;
+    overflow-y: auto; /* Add scrollbar for overflow */
+}
+
+.box5 table {
+    width: 100%;
+    border-collapse: collapse;
+    overflow-x: scroll;
+}
+.box5 table,
+.box5 th,
+.box5 td {
+    font-family: 'Inter', sans-serif; /* Change 'Your Font Name' to the desired font */
+    /* Add any other font-related styles here */
+}
+.box5 th,
+.box5 td {
+    padding: 8px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+    color:#000;
+}
+
+.box5 th {
+    background-color: var(--primary-color);
+    color: var(--text-color);
+}
+
+.box5 tr:hover {
+    background-color: #f2f2f2;
+}
+
+ .imgs {
+    max-width: 100px;
+    max-height: 100px;
+    border-radius: 5px;
+    margin-right: 10px;
+}
+
+.box6 {
+    background-color: #f8f8f8; /* Background color for Box 6 */
+    padding: 20px; /* Padding around the content */
+    border-radius: 12px; /* Rounded corners */
+
+    overflow-y: scroll;
+}
+
+.box6 .text {
+    font-size: 24px; /* Font size for the main text */
+    font-weight: bold; /* Bold font weight */
+    color: #333; /* Text color */
+}
+
+.box6 .bookings-desc {
+    font-size: 16px; /* Font size for the description */
+    color: #666; /* Text color for description */
+    margin-top: 10px; /* Top margin */
+}
+
+.box6 table {
+    width: 100%; /* Make the table fill the container */
+    border-collapse: collapse; /* Collapse table borders */
+    margin-top: 20px; /* Top margin */
+}
+
+.box6 th,
+.box6 td {
+    padding: 10px; /* Padding for table cells */
+    border-bottom: 1px solid #ddd; /* Bottom border for table cells */
+    text-align: left; /* Align text to the left */
+}
+
+.box6 th {
+    background-color: #f0f0f0; /* Background color for table header */
+    font-weight: bold; /* Bold font weight for table header */
+    color: #333; /* Text color for table header */
+}
+
+.box6 .text,
+.box6 .bookings-desc {
+    font-family: 'Inter', sans-serif; /* Change 'Your Font Name' to the desired font */
+    /* Add any other font-related styles here */
+}
+
+
+/* end of Body Dashboard*/
+
+
+
+@media (max-width: 1200px) {
+    .flex-container {
+        display: grid;
+        grid-template-columns: auto auto;
+        grid-auto-rows: auto 200px;
+        justify-items: stretch;
+      
+    }
+}
+
+@media (max-width: 1000px) {
+    .flex-container {
+        display: grid;
+        grid-template-columns:  auto;
+        grid-auto-rows: auto 200px;
+      
+    }
+}
+/*side bar responsive*/
+
+/* Sidebar responsive */
+@media (max-width: 1000px) {
+    nav{
+        width: 73px;
+    }
+    nav.close{
+        width: 250px;
+    }
+    nav .logo_name{
+        opacity: 0;
+        pointer-events: none;
+    }
+    nav.close .logo_name{
+        opacity: 1;
+        pointer-events: auto;
+    }
+    nav li a .link-name{
+        opacity: 0;
+        pointer-events: none;
+    }
+    nav.close li a .link-name{
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    nav.close li a .link-name{
+        opacity: 1;
+        pointer-events: none;
+    }
+
+    nav li .link-user{
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    
+    nav ~ .dashboard{
+        left: 73px;
+        width: calc(100% - 73px);
+    }
+    nav.close ~ .dashboard{
+        left: 250px;
+        width: calc(100% - 250px);
+    }
+    nav ~ .dashboard .top{
+        left: 73px;
+        width: calc(100% - 73px);
+    }
+    nav.close ~ .dashboard .top{
+        left: 250px;
+        width: calc(100% - 250px);
+    }
+    .activity .activity-data{
+        overflow-X: scroll;
+    }
+
+    .overview .boxes{
+        overflow-x: scroll;
+    }
+
+}
+
+
+/* For small screens, ensure logo text is visible */
+@media (max-width: 400px) {
+    nav {
+        width: 0px;
+    }
+    nav.close {
+        width: 73px;
+    }
+   
+    nav li a .link-name {
+        opacity: 0;
+        pointer-events: none;
+    }
+    nav.close li a .link-name {
+        opacity: 0;
+        pointer-events: auto;
+    }
+    nav li .link-user {
+        opacity: 0;
+        pointer-events: none;
+    }
+    nav.close li .link-user {
+        opacity: 0;
+        pointer-events: auto;
+    }
+    nav ~ .dashboard {
+        left: 0;
+        width: 100%;
+    }
+    nav.close ~ .dashboard {
+        left: 73px;
+        width: calc(100% - 73px);
+    }
+    nav ~ .dashboard .top {
+        left: 0;
+        width: 100%;
+    }
+    nav.close ~ .dashboard .top {
+        left: 73px;
+        width: calc(100% - 73px);
+    }
+}

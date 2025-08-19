@@ -1,0 +1,411 @@
+/* ===== Google Font Import - Poppins ===== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Lexend+Deca:wght@100..900&family=Lexend:wght@100..900&display=swap');
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+:root{
+    /* ===== Colors ===== */
+    --primary-color: #ffffff;
+    --panel-color: #000000;
+    --background: #EEEE;
+    --hover-color: #FFAA05; 
+    --border-color: #e6e5e5;
+    --toggle-color: #DDD;
+    --title-icon-color: #fff;
+    --text-color: #000; /* Add a variable for text color */
+    
+    /* ====== Transition ====== */
+    --tran-05: all 0.5s ease;
+    --tran-03: all 0.3s ease;
+    --tran-03: all 0.2s ease;
+}
+
+body{
+    min-height: 100vh;
+    background-color: var(--primary-color);
+}
+
+/* === Custom Scroll Bar CSS === */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #FFAA05;
+}
+
+.dashboard::-webkit-scrollbar-thumb:hover {
+    background: #FFAA05;
+}
+
+  /*Side bar*/
+nav{
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 250px;
+    padding: 10px 14px;
+    background-color: var(--panel-color);
+    border-right: 1px solid var(--border-color);
+    transition: var(--tran-05);
+}
+nav.close{
+    width: 73px;
+}
+nav .logo-name{
+    color: var(--hover-color);
+    display: flex;
+    align-items: center;
+    margin-top: 15px;
+}
+nav .logo-image{
+    display: flex;
+    justify-content: center;
+    min-width: 45px;
+}
+nav .logo-image img{
+    width: 40px;
+    object-fit: cover;
+}
+
+nav .logo-name .logo_name{
+    font-size: 17px;
+    font-weight: 700;
+    font-family: 'Lexend';
+    color: #FFAA05; ;
+    margin-left: 14px;
+    transition: var(--tran-05);
+}
+nav.close .logo_name{
+    opacity: 0;
+    pointer-events: none;
+}
+nav .menu-items{
+    margin-top: 25px;
+    height: calc(100% - 115px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.menu-items li{
+    list-style: none;
+}
+.menu-items li a{
+    display: flex;
+    align-items: center;
+    height: 60px;
+    text-decoration: none;
+    position: relative;
+}
+.nav-links li a:hover:before{
+    content: "";
+    position: absolute;
+    left: -7px;
+    height: 5px;
+    width: 5px;
+    border-radius: 50%;
+    background-color: var(--hover-color);
+}
+
+.menu-items li a i{
+    font-size: 24px;
+    min-width: 45px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary-color);
+}
+.menu-items li a .link-name{
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--primary-color);    
+    transition: var(--tran-05);
+}
+nav.close li a .link-name{
+    opacity: 0;
+    pointer-events: none;
+}
+.nav-links li a:hover i,
+.nav-links li a:hover .link-name{
+    color: var(--hover-color);
+    filter: grayscale(25%);
+}
+
+.nav-links li:nth-child(3) a i,
+.nav-links li:nth-child(3) a .link-name {
+  color: #FFAA05; /* Set the color of the Dashboard link to #FFAA05 */
+}
+
+
+.menu-items .logout-mode li .link-user {
+    color: var(--primary-color);
+    font-size: 18px;
+    font-weight: 400;
+    font-family: 'Inter';
+    transition: var(--tran-05);
+    display: flex; /* Ensure text aligns center horizontally */
+    align-items: center; /* Align text vertically at the center */
+    padding-left: 13px;
+}
+
+
+.menu-items .mode{
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+}
+.menu-items .mode-toggle{
+    position: absolute;
+    right: 14px;
+    height: 50px;
+    min-width: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.switch:before{
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 15px;
+    width: 15px;
+    background-color: var(--panel-color);
+    border-radius: 50%;
+    transition: var(--tran-03);
+}
+
+.dashboard{
+    position: relative;
+    left: 250px;
+    background-color: var(--background);
+    min-height: 100vh;
+    width: calc(100% - 250px);
+    padding: 10px 14px;
+    transition: var(--tran-05);
+}
+
+nav.close ~ .dashboard{
+    left: 73px;
+    width: calc(100% - 73px);
+}
+
+/*End of Sidebar*/
+
+/*Header*/
+
+.dashboard .top{
+    position: fixed;
+    top: 0;
+    left: 250px;
+    display: flex;
+    width: calc(100% - 250px);
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 14px;
+    background-color: var(--background);
+    transition: var(--tran-05);
+    z-index: 10;
+}
+nav.close ~ .dashboard .top{
+    left: 73px;
+    width: calc(100% - 73px);
+}
+
+.dashboard .top {
+  display: flex;
+  align-items: center; /* Vertically center items */
+  justify-content: space-between; /* Distribute items horizontally */
+}
+
+
+.dashboard .top .sidebar-toggle{
+    font-size: 26px;
+    color: var(--panel-color);
+    cursor: pointer;
+}
+.dashboard .top .header{
+  display: flex;
+  align-items: center; /* Vertically center items */
+    position: relative;
+    height: 45px;
+    width: 100%;
+    margin: 1px 15px;
+}
+
+.dashboard .top .header .header-greetings {
+  font-size: 20px;
+  font-weight: 600;
+  font-family: 'Lexend Deca';
+}
+
+/* End of header*/
+
+/* Body Dashboard*/
+
+.dashboard .dash-content {
+    padding-top: 30px;
+}
+
+.dash-content .title {
+    display: flex;
+    align-items: center;
+    margin: 60px 0 30px 0;
+}
+
+.dash-content .title .text {
+    font-size: 24px;
+    font-weight: 500;
+    font-family: 'Lexend';
+    color: var(--panel-color);
+    margin-left: 10px;
+}
+
+.dash-content {
+    padding: 20px;
+}
+
+.dash-content .overview .title .text {
+    font-size: 2em;
+    margin-bottom: 20px;
+}
+
+
+/*side bar responsive*/
+
+@media (max-width: 1000px) {
+    nav{
+        width: 73px;
+    }
+    nav.close{
+        width: 250px;
+    }
+    nav .logo_name{
+        opacity: 0;
+        pointer-events: none;
+    }
+    nav.close .logo_name{
+        opacity: 1;
+        pointer-events: auto;
+    }
+    nav li a .link-name{
+        opacity: 0;
+        pointer-events: none;
+    }
+    nav.close li a .link-name{
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    nav.close li a .link-name{
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    nav li .link-user{
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    
+    nav ~ .dashboard{
+        left: 73px;
+        width: calc(100% - 73px);
+    }
+    nav.close ~ .dashboard{
+        left: 250px;
+        width: calc(100% - 250px);
+    }
+    nav ~ .dashboard .top{
+        left: 73px;
+        width: calc(100% - 73px);
+    }
+    nav.close ~ .dashboard .top{
+        left: 250px;
+        width: calc(100% - 250px);
+    }
+    .activity .activity-data{
+        overflow-X: scroll;
+    }
+
+    .overview .boxes{
+        overflow-x: scroll;
+    }
+
+}
+
+
+
+
+
+@media (max-width: 400px) {
+    nav{
+        width: 0px;
+    }
+    nav.close{
+        width: 73px;
+    }
+    nav .logo_name{
+        opacity: 0;
+        pointer-events: none;
+    }
+    nav.close .logo_name{
+        opacity: 0;
+        pointer-events: none;
+    }
+    nav li a .link-name{
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    nav.close li a .link-name{
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    nav li .link-user{
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    nav.close li .link-user{
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    nav ~ .dashboard{
+        left: 0;
+        width: 100%;
+    }
+    nav.close ~ .dashboard{
+        left: 73px;
+        width: calc(100% - 73px);
+    }
+    nav ~ .dashboard .top{
+        left: 0;
+        width: 100%;
+    }
+    nav.close ~ .dashboard .top{
+        left: 0;
+        width: 100%;
+    }
+}
+
+/*end of side bar responsive*/
