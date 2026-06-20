@@ -1,16 +1,14 @@
 <?php
-$db_name = 'mysql:host=localhost;dbname=signuptrial';
-$user_name = 'root';
-$user_password = '';
-
-$conn = new PDO($db_name, $user_name, $user_password);
+require_once dirname(__DIR__) . '/includes/db.php';
+$conn = db_connect();
 
 session_start();
 
 $admin_id = $_SESSION['admin_id'];
 
 if(!isset($admin_id)){
-   header('location:loginform.php');
+   header('location:../auth/loginform.php');
+   exit();
 };
 
 if(isset($_POST['add_product'])){
@@ -79,31 +77,31 @@ if(isset($_GET['delete'])){
    <title>Products</title>
    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.0/css/line.css">
-   <link rel="stylesheet" href="./css/admin_style.css">
-   <link rel="stylesheet" href="../style2.css">
+   <link rel="stylesheet" href="../assets/css/admin_cms.css">
+   <link rel="stylesheet" href="../assets/css/main.css">
 </head>
 <body>
 <nav>
     <header>
         <div class="logo-name">
             <div class="logo-image">
-                <img src="../images/patchimonpic.jpg" alt="">
+                <img src="../assets/images/logo.png" alt="">
             </div>
-            <span class="logo_name">Patchimon Ookini</span>
+            <span class="logo_name">Sakura Restaurant</span>
         </div>
     </header>
     
     <div class="menu-items">
         <ul class="nav-links">
-            <li><a href="../admindashboard.php">
+            <li><a href="dashboard.php">
                 <i class="uil uil-estate"></i>
                 <span class="link-name">Dashboard</span>
             </a></li>
-            <li><a href="../booking/upcoming-booking/upcoming-booking.php">
+            <li><a href="../booking/upcoming.php">
                 <i class="uil uil-book-open"></i>
                 <span class="link-name">Bookings</span>
             </a></li>
-            <li><a href="./CMS/products.php">
+            <li><a href="products.php">
                 <i class="uil uil-schedule"></i>
                 <span class="link-name">Menu</span>
             </a></li>
@@ -116,7 +114,7 @@ if(isset($_GET['delete'])){
         <ul class="logout-mode">
             <li><span class="link-user"><?php echo htmlspecialchars($_SESSION['a_first_name'])?></span></li>
             <li class="mode">
-                <a href="./logout.php">
+                <a href="../logout.php">
                     <i class="uil uil-signout"></i>
                     <span class="link-name">Log Out</span>
                 </a>
@@ -237,7 +235,7 @@ document.addEventListener('DOMContentLoaded', function () {
 	};
 
 	const fetchDataAndDisplay = (category) => {
-		fetch('../fetch_products.php')
+		fetch('../api/products.php')
 			.then((response) => response.json())
 			.then((data) => {
 				let filteredData;

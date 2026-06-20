@@ -32,7 +32,7 @@ if ($_SERVER["REQUEST_METHOD"] == "GET") {
                 if (mysqli_query($conn, $sql1)) {
                     echo "<script>
                     alert('Reservation succesfully preordered!')
-                    window.location.href = './pre-order-booking/preorder_booking.php';
+                    window.location.href = 'preorder.php';
                   </script>";
                 } else {
                     echo "Error deleting record from request_account: " . mysqli_error($conn);
@@ -58,7 +58,7 @@ if ($_SERVER["REQUEST_METHOD"] == "GET") {
                 if (mysqli_query($conn, $sql1)) {
                     echo "<script>
                     alert('Reservation has been cancelled.')
-                    window.location.href = './pre-order-booking/preorder_booking.php';
+                    window.location.href = 'preorder.php';
                   </script>";
                 } else {
                     echo "Error deleting record from request_account: " . mysqli_error($conn);

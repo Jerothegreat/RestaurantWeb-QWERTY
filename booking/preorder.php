@@ -1,15 +1,13 @@
 <?php
-$db_name = 'mysql:host=localhost;dbname=signuptrial';
-$user_name = 'root';
-$user_password = '';
-$conn = new PDO($db_name, $user_name, $user_password);
+    require_once dirname(__DIR__) . '/includes/db.php';
+    $conn = db_connect();
 
 session_start();
 
 $admin_id = $_SESSION['admin_id'];
 
 if (!isset($admin_id)) {
-    header('location:loginform.php');
+    header('location:../auth/loginform.php');
 };
 
 $current_year = date("Y");
@@ -41,7 +39,7 @@ $next_month_result = $stmt1->fetchAll(PDO::FETCH_ASSOC);
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="bookingsstyle.css">
+    <link rel="stylesheet" href="../assets/css/booking.css">
     <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.0/css/line.css">
     <title>Admin Dashboard Panel</title>
 </head>
@@ -50,26 +48,26 @@ $next_month_result = $stmt1->fetchAll(PDO::FETCH_ASSOC);
     <header>
         <div class="logo-name">
             <div class="logo-image">
-                <img src="../../images/patchimonpic.jpg" alt="">
+                <img src="../assets/images/logo.png" alt="">
             </div>
-            <span class="logo_name">Patchimon Ookini</span>
+            <span class="logo_name">Sakura Restaurant</span>
         </div>
     </header>
     <div class="menu-items">
         <ul class="nav-links">
-            <li><a href="../../admindashboard.php">
+            <li><a href="../admin/dashboard.php">
                 <i class="uil uil-estate"></i>
                 <span class="link-name">Dashboard</span>
             </a></li>
-            <li><a href="./upcoming-booking.php">
+            <li><a href="upcoming.php">
                 <i class="uil uil-book-open"></i>
                 <span class="link-name">Bookings</span>
             </a></li>
-            <li><a href="../../CMS/products.php">
+            <li><a href="../admin/products.php">
                 <i class="uil uil-schedule"></i>
                 <span class="link-name">Menu</span>
             </a></li>
-            <li><a href="../../teams/teams.php">
+            <li><a href="../teams/teams.php">
                 <i class="uil uil-users-alt"></i>
                 <span class="link-name">Teams</span>
             </a></li>
@@ -79,7 +77,7 @@ $next_month_result = $stmt1->fetchAll(PDO::FETCH_ASSOC);
                 <span class="link-user"><?php echo htmlspecialchars($_SESSION['a_first_name'])?></span>
             </li>
             <li class="mode">
-                <a href="../../logout.php">
+                <a href="../logout.php">
                     <i class="uil uil-signout"></i>
                     <span class="link-name">Log Out</span>
                 </a>
@@ -103,10 +101,10 @@ $next_month_result = $stmt1->fetchAll(PDO::FETCH_ASSOC);
             <div class="bookings-desc">See the reserved seats from your bookings activity.</div>
 
             <div class="bookings-event">
-                <span class="selection-tab-item"><a href="../upcoming-booking/upcoming-booking.php">Upcoming</a></span>
-                <span class="selection-tab-item active"><a href="../pre-order-booking/preorder_booking.php">Pre-Order</a></span>
-                <span class="selection-tab-item"><a href="../past-booking/past-booking.php">Past</a></span>
-                <span class="selection-tab-item"><a href="../Transaction-booking/Transaction-booking.php">Transaction</a></span>
+                <span class="selection-tab-item"><a href="upcoming.php">Upcoming</a></span>
+                <span class="selection-tab-item active"><a href="preorder.php">Pre-Order</a></span>
+                <span class="selection-tab-item"><a href="past.php">Past</a></span>
+                <span class="selection-tab-item"><a href="transactions.php">Transaction</a></span>
             </div>
 
             <div class="cur-month">
@@ -167,8 +165,8 @@ $next_month_result = $stmt1->fetchAll(PDO::FETCH_ASSOC);
                                         <td>' . $first_row['message'] . '</td>
                                         <td>Pending</td>
                                         <td>
-                                            <a href="../preorder_admin.php?action=submit&id1=' . $first_row['preorder_id'] . '&id=' . $first_row['reservation_id'] . '&date=' . $first_row['preorder_date'] . '&time=' . $first_row['preorder_time'] . '&name=' . $first_row['preorder_name'] . '&guests=' . $first_row['nog'] . '&message=' . $first_row['message'] . '&item_category=' . $first_row['item_category'] . '" class="done_order"><i class="uil uil-check"></i> Done</a><br>
-                                            <a href="../preorder_admin.php?action=delete&id1=' . $first_row['preorder_id'] . '&id=' . $first_row['reservation_id'] . '&date=' . $first_row['preorder_date'] . '&time=' . $first_row['preorder_time'] . '&name=' . $first_row['preorder_name'] . '&guests=' . $first_row['nog'] . '&message=' . $first_row['message'] . '&item_category=' . $first_row['item_category'] . '" class="cancel_order"><i class="uil uil-x"></i> Cancel Booking</a>
+                                            <a href="preorder_admin.php?action=submit&id1=' . $first_row['preorder_id'] . '&id=' . $first_row['reservation_id'] . '&date=' . $first_row['preorder_date'] . '&time=' . $first_row['preorder_time'] . '&name=' . $first_row['preorder_name'] . '&guests=' . $first_row['nog'] . '&message=' . $first_row['message'] . '&item_category=' . $first_row['item_category'] . '" class="done_order"><i class="uil uil-check"></i> Done</a><br>
+                                            <a href="preorder_admin.php?action=delete&id1=' . $first_row['preorder_id'] . '&id=' . $first_row['reservation_id'] . '&date=' . $first_row['preorder_date'] . '&time=' . $first_row['preorder_time'] . '&name=' . $first_row['preorder_name'] . '&guests=' . $first_row['nog'] . '&message=' . $first_row['message'] . '&item_category=' . $first_row['item_category'] . '" class="cancel_order"><i class="uil uil-x"></i> Cancel Booking</a>
                                         </td>
                                     </tr>
                                     <tr class="preorder-details">

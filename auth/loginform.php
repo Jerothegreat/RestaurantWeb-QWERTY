@@ -1,23 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
     <head>
-        <link rel="shortcut icon" href="./header/logo.png" type="image/x-icon">
+        <link rel="shortcut icon" href="../assets/images/logo.png" type="image/x-icon">
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="../style2.css">
+        <link rel="stylesheet" href="../assets/css/main.css">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-        <title>Patchimon Ookini | Login</title>
+        <title>Sakura Restaurant | Login</title>
     </head>
     <body>
         
         <!-- Header -->
         <nav>
             <div class="header">
-                <img src="../header/logo.png" alt="logo">
+                <img src="../assets/images/logo.png" alt="logo">
                 <div class="nav-desktop">
                     <div class="icon-cart">
                         <a href="../preorder.php">
-                            <img src="../menusvg/pre-order.svg" alt="cart">
+                            <img src="../assets/svg/pre-order.svg" alt="cart">
                             <span id="cart-count">0</span>
                         </a>
                     </div>
@@ -74,7 +74,7 @@
                             </li>
                             <li>
                                 <a href="../preorder.php">
-                                    <img src="./menusvg/pre-order.svg" alt="cart">
+                                    <img src="../assets/svg/pre-order.svg" alt="cart">
                                 </a>
                             </li>
                         </ul>
@@ -117,8 +117,8 @@
             </div>
         </div>
         <div class="copyright">
-            Copyright © Patchimon Ookini | All Rights Reserved | Designed by QWERTY
+            Copyright © Sakura Restaurant | All Rights Reserved | Designed by QWERTY
         </div>
-        <script src="script.js"></script>
+        <script src="../assets/js/main.js"></script>
     </body>
 </html>

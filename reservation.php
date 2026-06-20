@@ -1,21 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
     <head>
-        <link rel="shortcut icon" href=".header/logo.png" type="image/x-icon">
+        <link rel="shortcut icon" href="assets/images/logo.png" type="image/x-icon">
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="reservationstyle.css">
-        <title>Patchimon Ookini | Reservation</title>
+        <link rel="stylesheet" href="assets/css/reservation.css">
+        <title>Sakura Restaurant | Reservation</title>
     </head>
     <body>
         <!-- Header -->
         <nav>
             <div class="header">
-                <img src="./header/logo.png" alt="logo">
+                <img src="assets/images/logo.png" alt="logo">
                 <div class="nav-desktop">
                     <div class="icon-cart">
                         <a href="preorder.php">
-                            <img src="./menusvg/pre-order.svg" alt="cart">
+                            <img src="assets/svg/pre-order.svg" alt="cart">
                             <span id="cart-count">0</span>
                         </a>
                     </div>
@@ -39,7 +39,7 @@
                                 <a href="#footer">Contact Us</a>
                             </li>
                             <li>
-                                <a href="./loginform/loginform.php">Staff</a>
+                                <a href="auth/loginform.php">Staff</a>
                             </li>
                         </ul>
                     </div>
@@ -68,10 +68,10 @@
                                 <a href="#footer">Contact Us</a>
                             </li>
                             <li>
-                                <a href="./loginform/loginform.php">Staff</a>
+                                <a href="auth/loginform.php">Staff</a>
                             </li>
                                 <a href="preorder.php">
-                                    <img src="./menusvg/pre-order.svg" alt="preorder">
+                                    <img src="assets/svg/pre-order.svg" alt="preorder">
                                 </a>
                             </li>
                         </ul>
@@ -86,13 +86,13 @@
     <div class="container">
             <div class="go-back-container">
                 <a href="preorder.php" id="gobackbutton">
-                    <img class="back-image" src="./menusvg/back.svg">
+                    <img class="back-image" src="assets/svg/back.svg">
                     Go Back
                 </a>
             </div>
         <!-- Form -->
         <div class="form-container">
-            <form action="gmail.php" id="reservation_form" method="post">
+            <form action="includes/mailer.php" id="reservation_form" method="post">
                 <label for="reservation_name">Reservation Name:</label>
                     <input 
                         type="text" 
@@ -178,9 +178,9 @@
         </div>
     </div>
         <div class="copyright">
-            Copyright © Patchimon Ookini | All Rights Reserved | Designed by QWERTY
+            Copyright © Sakura Restaurant | All Rights Reserved | Designed by QWERTY
         </div>
-        <script src="script.js"></script>
+        <script src="assets/js/main.js"></script>
     </body>
     <!-- can refill after alert -->
     <script>

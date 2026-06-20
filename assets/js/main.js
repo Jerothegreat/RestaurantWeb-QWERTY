@@ -56,7 +56,7 @@ document.addEventListener('DOMContentLoaded', function () {
 		});
 	};
 
-	fetch('fetch_products.php')
+	fetch('api/products.php')
 		.then((response) => response.json())
 		.then((data) => {
 			const bestSellers = data.filter((item) => item.is_best_seller === 'yes');
@@ -127,7 +127,7 @@ document.addEventListener('DOMContentLoaded', function () {
 	};
 
 	const fetchDataAndDisplay = (category) => {
-		fetch('fetch_products.php')
+		fetch('api/products.php')
 			.then((response) => response.json())
 			.then((data) => {
 				let filteredData;

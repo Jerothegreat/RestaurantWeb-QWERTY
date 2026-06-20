@@ -1,20 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
     <head>
-        <link rel="shortcut icon" href="./header/logo.png" type="image/x-icon">
+        <link rel="shortcut icon" href="assets/images/logo.png" type="image/x-icon">
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="preorder.css">
+        <link rel="stylesheet" href="assets/css/preorder.css">
     </head>
     <body>
         <!--Header-->
         <nav>
             <div class="header">
-                <img src="./header/logo.png" alt="logo">
+                <img src="assets/images/logo.png" alt="logo">
                 <div class="nav-desktop">
                     <div class="icon-cart">
                         <a href="preorder.php">
-                            <img src="./menusvg/pre-order.svg" alt="cart">
+                            <img src="assets/svg/pre-order.svg" alt="cart">
                             <span id="cart-count">0</span>
                         </a>
                     </div>
@@ -38,7 +38,7 @@
                                 <a href="#footer">Contact Us</a>
                             </li>
                             <li>
-                                <a href="./loginform/loginform.php">Staff</a>
+                                <a href="auth/loginform.php">Staff</a>
                             </li>
                         </ul>
                     </div>
@@ -67,10 +67,10 @@
                                 <a href="#footer">Contact Us</a>
                             </li>
                             <li>
-                                <a href="./loginform/loginform.php">Staff</a>
+                                <a href="auth/loginform.php">Staff</a>
                             </li>
                                 <a href="preorder.php">
-                                    <img src="./menusvg/pre-order.svg" alt="preorder">
+                                    <img src="assets/svg/pre-order.svg" alt="preorder">
                                 </a>
                             </li>
                         </ul>
@@ -85,7 +85,7 @@
         <div class="container">
             <div class="go-back-container">
                 <a href="menu.php" id="gobackbutton">
-                    <img class="back-image" src="./menusvg/back.svg">
+                    <img class="back-image" src="assets/svg/back.svg">
                     Go Back
                 </a>
             </div>
@@ -106,34 +106,34 @@
         <!--Footer-->
         <div class="footer" id="footer">
             <div class="main">
-                <img class="logo" src="./header/logo.png" alt="logo">
+                <img class="logo" src="assets/images/logo.png" alt="logo">
                 <div class="one">
-                    <h1>Patchimon Ookini</h1>
+                    <h1>Sakura Restaurant</h1>
                     <p> A restaurant that offers a comfortable atmosphere and diverse selection of delectable Japanese dishes that people can enjoy.</p>
                 </div>
                 <div class="two">
                     <h1>Contact Us</h1>
-                    <p>Contact Number:  0917 504 4866</p>
-                    <p>Opening Hours: Opens from 11:30 AM to 2:30 PM & 6:00 PM to 10:00 PM</p>
-                    <p>Address: Amorsolo street, cor V.A. Rufino St, Makati, 1230 Metro Manila</p>
+                    <p>Contact Number:  +63 2 8888 0000</p>
+                    <p>Opening Hours: Mon–Sun: 11:00 AM – 10:00 PM</p>
+                    <p>Address: 123 Cherry Blossom Ave, Makati City, Metro Manila</p>
                 </div>
                 <div class="three">
-                    <a href="https://www.facebook.com/PatchimonOokini/">
-                        <img src="./footer/fb.png" alt="fb">
+                    <a href="#">
+                        <img src="assets/images/social/fb.png" alt="fb">
                     </a>
-                    <a href="https://www.instagram.com/patchimon_ookini/?hl=en">
-                        <img src="./footer/ig.png" alt="ig">
+                    <a href="#">
+                        <img src="assets/images/social/ig.png" alt="ig">
                     </a>
-                    <a href="https://www.tiktok.com/@patchimonookini">
-                        <img src="./footer/tt.png" alt="tt">
+                    <a href="#">
+                        <img src="assets/images/social/tt.png" alt="tt">
                     </a>
                     <p> A Restaurant that offers a welcoming atmosphere and Traditional Japanese Cusines</p>
                 </div>
             </div>
         </div>
         <div class="copyright">
-            Copyright © Patchimon Ookini | All Rights Reserved | Designed by QWERTY
+            Copyright © Sakura Restaurant | All Rights Reserved | Designed by QWERTY
         </div>
-        <script src="script.js"></script>
+        <script src="assets/js/main.js"></script>
     </body>
 </html>

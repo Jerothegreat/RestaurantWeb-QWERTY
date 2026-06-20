@@ -2,17 +2,13 @@
 session_start();
 
 // Database connection details
-$db_name = 'mysql:host=localhost;dbname=signuptrial';
-$user_name = 'root';
-$user_password = '';
-
-$conn = new PDO($db_name, $user_name, $user_password);
-$conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+require_once dirname(__DIR__) . '/includes/db.php';
+$conn = db_connect();
 
 // Check if the admin is logged in
 $admin_id = $_SESSION['admin_id'];
 if (!isset($admin_id)) {
-   header('location:loginform.php');
+   header('location:../auth/loginform.php');
    exit;
 }
 
@@ -91,7 +87,7 @@ if($show_products->rowCount() > 0){
    <title>Update Product</title>
    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
    <link rel="stylesheet" href="css/admin_style.css">
-   <link rel="stylesheet" href="../../style2.css">
+   <link rel="stylesheet" href="../assets/css/main.css">
    <style>
       .unavailable {
          background-color: #f2f2f2;
@@ -139,8 +135,8 @@ if($show_products->rowCount() > 0){
 <!-- Update Product Section Ends -->
 
 <!-- Custom JS File Link -->
-<script src="admin_script.js"></script>
-<script src="script.js"></script>
+<script src="../assets/js/admin.js"></script>
+<script src="../assets/js/main.js"></script>
 
 <?php
 if(isset($_SESSION['message'])) {

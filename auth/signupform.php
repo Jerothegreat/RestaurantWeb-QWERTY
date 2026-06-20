@@ -5,9 +5,9 @@ signupform.php
         <link rel="shortcut icon" href="./header/logo.png" type="image/x-icon">
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="../style2.css">
+        <link rel="stylesheet" href="../assets/css/main.css">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-        <title>Patchimon Ookini | Sign Up</title>
+        <title>Sakura Restaurant | Sign Up</title>
     </head>
     <body>
         <!-- Header -->
@@ -170,7 +170,7 @@ signupform.php
             </div>
         </div>
         <div class="copyright">
-            Copyright © Patchimon Ookini | All Rights Reserved | Designed by QWERTY
+            Copyright © Sakura Restaurant | All Rights Reserved | Designed by QWERTY
         </div>
         <script>
             document.getElementById('signupForm').addEventListener('submit', function(event) {
