@@ -145,12 +145,16 @@ Return response
 
 ---
 
-### Agent 6 — A2A Agent *(Phase 7 — Planned)*
-**Files:** `api/a2a.php`, `.well-known/agent.json`
+### Agent 6 — A2A Agent *(Phase 7 — ✅ DONE)*
+**Files:** `includes/a2a_server.php` (portable core), `api/a2a.php` (node), `api/agent-card.php` (dynamic card), `.well-known/agent.json` (static card)
 **Purpose:** Expose this restaurant app as an A2A-compatible node so your portfolio site's orchestrator can discover and interact with it.
-**What A2A adds:**
-- `/.well-known/agent.json` — agent card (name, skills, endpoint URL)
-- `api/a2a.php` — handles A2A task requests (JSON-RPC style)
+**Implemented design:**
+- `includes/a2a_server.php` — PROJECT-AGNOSTIC JSON-RPC 2.0 plumbing + A2A task/artifact builders. Copy into any project to reuse.
+- `api/a2a.php` — handles `message/send`; routes the incoming message to one of 4 skills via `groq_tool_call()` (the tool-calling helper built in Phase 2). Falls back to a plain answer if no tool matches.
+- `api/agent-card.php` — generates the agent card from config (deploy-safe URL).
+- `.well-known/agent.json` — static card for local discovery without rewrites.
+- See `A2A_REUSE_GUIDE.md` for how to port this to portfolio-web and other projects.
+- Guards: 500-char message cap; only `message/send` supported (no streaming/push — intentionally minimal).
 
 **Skills exposed via A2A:**
 ```json

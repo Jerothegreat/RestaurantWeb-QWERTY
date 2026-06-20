@@ -22,3 +22,8 @@ define('SMTP_PASS', 'your-app-password-here');
 // AI (Groq)
 define('GROQ_API_KEY', 'your-groq-api-key-here');
 define('GROQ_MODEL', 'llama-3.3-70b-versatile');
+
+// A2A (Agent-to-Agent protocol)
+// Change A2A_BASE_URL to your deployed URL, e.g. https://sakura.onrender.com
+define('A2A_BASE_URL', 'http://localhost');
+define('A2A_AGENT_NAME', 'Sakura Restaurant Agent');

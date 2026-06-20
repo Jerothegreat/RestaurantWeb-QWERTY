@@ -1,0 +1,19 @@
+{
+    "protocolVersion": "0.2.5",
+    "name": "Sakura Restaurant Agent",
+    "description": "AI concierge for Sakura Restaurant — menu, availability, recommendations, and restaurant info.",
+    "url": "http://localhost/api/a2a.php",
+    "version": "1.0.0",
+    "capabilities": {
+        "streaming": false,
+        "pushNotifications": false
+    },
+    "defaultInputModes": ["text"],
+    "defaultOutputModes": ["text"],
+    "skills": [
+        { "id": "get_info",           "name": "Restaurant Info", "description": "Name, address, phone, email, and opening hours.", "tags": ["info"] },
+        { "id": "get_menu",           "name": "Menu",            "description": "Current menu, optionally filtered by category.",     "tags": ["menu"] },
+        { "id": "check_availability", "name": "Availability",    "description": "Reservation availability for a given date.",         "tags": ["booking"] },
+        { "id": "get_recommendation", "name": "Recommendations", "description": "AI food pairing suggestions.",                       "tags": ["ai"] }
+    ]
+}
