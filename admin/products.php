@@ -150,6 +150,7 @@ if(isset($_GET['delete'])){
          <option value="Drink">Drink</option>
       </select>
       <input type="text" placeholder="Enter product description" name="description" maxlength="200" class="box">
+      <button type="button" id="gen-desc-btn" onclick="generateDescription()" style="margin-top: 5px; padding: 6px 12px; background: #c0392b; color: white; border: none; border-radius: 4px; cursor: pointer;">Generate ✨</button>
       <select name="availability" class="box" required>
          <option value="" disabled selected>Select Availability --</option>
          <option id="Enabled" value="Enabled">Available</option>
@@ -312,5 +313,35 @@ if(isset($_SESSION['message'])) {
 }
 ?>
 
+<script>
+function generateDescription() {
+    const btn = document.getElementById('gen-desc-btn');
+    const name = document.querySelector('input[name="name"]').value.trim();
+    const japaneseName = document.querySelector('input[name="namejap"]').value.trim();
+    const category = document.querySelector('select[name="category"]').value;
+
+    btn.textContent = 'Generating...';
+    btn.disabled = true;
+
+    fetch('/api/generate-description.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: name, japanese_name: japaneseName, category: category }),
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.error) {
+            alert(data.error);
+        } else {
+            document.querySelector('input[name="description"]').value = data.description;
+        }
+    })
+    .catch(() => alert('Failed to generate description.'))
+    .finally(() => {
+        btn.textContent = 'Generate ✨';
+        btn.disabled = false;
+    });
+}
+</script>
 </body>
 </html>

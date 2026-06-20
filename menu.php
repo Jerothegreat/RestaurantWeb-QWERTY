@@ -148,5 +148,80 @@
         </div>
         <!-- Scripts -->
         <script src="assets/js/main.js"></script>
+
+        <!-- Smart Recommendations Toast -->
+        <style>
+            #rec-toast {
+                display: none;
+                position: fixed;
+                bottom: 24px;
+                right: 24px;
+                background: #fff;
+                border: 1px solid #D06D44;
+                border-radius: 10px;
+                padding: 14px 18px;
+                max-width: 300px;
+                box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+                z-index: 9999;
+                font-family: inherit;
+            }
+            #rec-toast h4 {
+                margin: 0 0 8px;
+                color: #D06D44;
+                font-size: 0.9rem;
+            }
+            #rec-toast ul {
+                margin: 0;
+                padding: 0 0 0 16px;
+                font-size: 0.83rem;
+                color: #333;
+            }
+            #rec-toast ul li { margin-bottom: 4px; }
+        </style>
+        <div id="rec-toast">
+            <h4>Pairs well with...</h4>
+            <ul id="rec-list"></ul>
+        </div>
+        <script>
+            (function () {
+                var toast = document.getElementById('rec-toast');
+                var recList = document.getElementById('rec-list');
+                var dismissTimer = null;
+
+                function showRecs(recs) {
+                    clearTimeout(dismissTimer);
+                    recList.innerHTML = '';
+                    recs.forEach(function (r) {
+                        var li = document.createElement('li');
+                        li.textContent = r.name + ' — ' + r.reason;
+                        recList.appendChild(li);
+                    });
+                    toast.style.display = 'block';
+                    dismissTimer = setTimeout(function () {
+                        toast.style.display = 'none';
+                    }, 8000);
+                }
+
+                var _origAddToCart = window.addToCart;
+                window.addToCart = function (button) {
+                    _origAddToCart(button);
+                    var productId = parseInt(button.getAttribute('data-itemId'), 10);
+                    toast.style.display = 'none';
+                    fetch('/api/recommend.php', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ product_id: productId })
+                    })
+                    .then(function (res) { return res.json(); })
+                    .then(function (data) {
+                        if (Array.isArray(data) && data.length > 0) {
+                            showRecs(data);
+                        }
+                    })
+                    .catch(function () {});
+                };
+            })();
+        </script>
+    <?php require_once 'includes/chatbot.php'; ?>
     </body>
 </html>

@@ -150,5 +150,6 @@
             Copyright © Sakura Restaurant | All Rights Reserved | Designed by QWERTY
         </div>
         <script src="assets/js/main.js"></script>
+    <?php require_once 'includes/chatbot.php'; ?>
     </body>
 </html>
