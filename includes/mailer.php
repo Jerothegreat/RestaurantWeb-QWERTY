@@ -4,6 +4,7 @@ use PHPMailer\PHPMailer\Exception;
 
 require_once dirname(__DIR__) . '/vendor/autoload.php';
 require_once dirname(__DIR__) . '/config.php';
+require_once __DIR__ . '/db.php';
 
 function sendEmail($reservation_id, $reservation_name, $reservation_email, $phone_number, $reservation_date, $reservation_time, $message, $reservedItems) {
     try {
@@ -56,10 +57,7 @@ function sendEmail($reservation_id, $reservation_name, $reservation_email, $phon
     }
 }
 
-$conn = new mysqli(DB_HOST, DB_USER, DB_PASS, DB_NAME);
-if ($conn->connect_error) {
-    die(json_encode(["status" => "error", "message" => "Connection failed"]));
-}
+$conn = db_mysqli();
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $reservation_name  = $_POST["reservation_name"];

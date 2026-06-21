@@ -1,13 +1,6 @@
 <?php
-$db_name = "localhost";
-$user_name = 'root';
-$user_password = '';
-$dbname = "signuptrial";
-$conn = new mysqli($db_name, $user_name, $user_password, $dbname);
-
-if ($conn->connect_error) {
-    die('Connection failed: ' . $conn->connect_error);
-}
+require_once dirname(__DIR__) . '/includes/db.php';
+$conn = db_mysqli();
 
 $current_date = date('Y-m-d');
 $current_time = date('H:i:00');

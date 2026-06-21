@@ -15,9 +15,12 @@ function env_or(string $key, string $default): string {
 
 // Database
 define('DB_HOST', env_or('DB_HOST', 'localhost'));
+define('DB_PORT', env_or('DB_PORT', '3306'));
 define('DB_NAME', env_or('DB_NAME', 'signuptrial'));
 define('DB_USER', env_or('DB_USER', 'root'));
 define('DB_PASS', env_or('DB_PASS', ''));
+// Path to a TLS CA cert (required by managed hosts like Aiven). Empty = no TLS (local).
+define('DB_SSL_CA', env_or('DB_SSL_CA', ''));
 
 // Restaurant info (not secret — safe as defaults)
 define('RESTAURANT_NAME', 'Sakura Restaurant');

@@ -1,14 +1,8 @@
 <?php
-$db_name = 'mysql:host=localhost;dbname=signuptrial';
-$user_name = 'root';
-$user_password = '';
+require_once dirname(__DIR__) . '/includes/db.php';
 
 try {
-    $conn = new PDO($db_name, $user_name, $user_password);
-
-    $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-
-    echo "Connected successfully</br>";
+    $conn = db_connect();
 
     $fname = filter_var($_POST['fname'], FILTER_SANITIZE_STRING);
     $lname = filter_var($_POST['lname'], FILTER_SANITIZE_STRING);

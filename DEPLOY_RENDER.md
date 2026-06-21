@@ -40,16 +40,22 @@ This captures all tables **and the `r_asc` view** the booking pages rely on.
 
 ---
 
-## Step 2 — Create a free cloud MySQL and import the dump
+## Step 2 — Create the Aiven MySQL and import the dump
 
-Pick a provider (see the recommendation when you're asked), create a MySQL database,
-then import:
+1. At [aiven.io](https://aiven.io), create a **MySQL** service (free plan).
+2. From the service **Overview**, note the connection details:
+   - **Host** (e.g. `mysql-xxxx.aivencloud.com`)
+   - **Port** (Aiven uses a non-standard port, e.g. `12345`)
+   - **User** (`avnadmin`), **Password**, **Database** (`defaultdb`)
+3. Download the **CA certificate** (`ca.pem`) from the same page — Aiven requires TLS.
+4. Import your dump (Aiven enforces SSL, so pass `--ssl-mode=REQUIRED` and the port):
 
 ```
-! & "C:\xampp\mysql\bin\mysql.exe" -h <CLOUD_HOST> -u <CLOUD_USER> -p<CLOUD_PASS> <CLOUD_DB> < sakura_dump.sql
+! & "C:\xampp\mysql\bin\mysql.exe" -h <AIVEN_HOST> -P <AIVEN_PORT> -u avnadmin -p<AIVEN_PASS> --ssl-mode=REQUIRED defaultdb < sakura_dump.sql
 ```
 
-Note the host, database name, user, and password — you'll set them as Render env vars.
+You'll set the host/port/user/password/database as Render env vars in Step 5, and the
+CA cert as a Render **Secret File** in Step 5a.
 
 ---
 
@@ -79,13 +85,26 @@ In the service's **Environment** tab, add (these override the local defaults in
 
 | Key | Value |
 |-----|-------|
-| `DB_HOST` | your cloud MySQL host |
-| `DB_NAME` | your cloud MySQL database name |
-| `DB_USER` | your cloud MySQL user |
-| `DB_PASS` | your cloud MySQL password |
+| `DB_HOST` | Aiven host (e.g. `mysql-xxxx.aivencloud.com`) |
+| `DB_PORT` | Aiven port (e.g. `12345`) |
+| `DB_NAME` | `defaultdb` |
+| `DB_USER` | `avnadmin` |
+| `DB_PASS` | Aiven password |
+| `DB_SSL_CA` | `/etc/secrets/aiven-ca.pem` (see Step 5a) |
 | `GROQ_API_KEY` | your Groq key |
 | `A2A_BASE_URL` | `https://<your-service>.onrender.com` (fill in after Step 6) |
 | `SMTP_USER` / `SMTP_PASS` | only if you want reservation emails to send |
+
+### Step 5a — Add the Aiven CA cert as a Secret File
+
+Aiven requires TLS, and the app reads the CA cert path from `DB_SSL_CA`. In the
+service's **Environment** tab → **Secret Files** → add a file:
+
+- **Filename:** `aiven-ca.pem`
+- **Contents:** paste the `ca.pem` you downloaded from Aiven
+
+Render mounts it at `/etc/secrets/aiven-ca.pem`, which is exactly what `DB_SSL_CA`
+points to above. (The cert never goes in git this way.)
 
 Save → Render redeploys automatically.
 

@@ -1,13 +1,6 @@
 <?php
-$servername = "localhost";
-$username = "root";
-$password = "";
-$dbname = "signuptrial";
-$conn = mysqli_connect($servername, $username, $password, $dbname);
-
-if (!$conn) {
-    die("Connection failed: " . mysqli_connect_error());
-}
+require_once dirname(__DIR__) . '/includes/db.php';
+$conn = db_mysqli();
 
 $sql = "SELECT COUNT(*) as count FROM reservation_tb";
 $result = mysqli_query($conn, $sql);
