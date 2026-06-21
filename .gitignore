@@ -1,0 +1,13 @@
+# OS / editor junk
+bash.exe.stackdump
+.DS_Store
+Thumbs.db
+
+# Local secret override (optional — see config.php env_or fallbacks)
+config.local.php
+
+# Logs
+*.log
+
+# Local DB dumps (don't commit data)
+*.sql

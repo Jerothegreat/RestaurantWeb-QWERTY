@@ -1,0 +1,24 @@
+# Render Blueprint — deploys the app as a Docker web service on the free plan.
+# Secrets (sync: false) are entered manually in the Render dashboard, never committed.
+services:
+  - type: web
+    name: sakura-restaurant
+    runtime: docker
+    plan: free
+    envVars:
+      - key: DB_HOST
+        sync: false
+      - key: DB_NAME
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASS
+        sync: false
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: A2A_BASE_URL
+        sync: false

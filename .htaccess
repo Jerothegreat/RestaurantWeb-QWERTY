@@ -1,0 +1,18 @@
+# --- Security: block direct web access to server-side internals ---
+# These files are require()'d by PHP from the filesystem, never fetched over HTTP.
+<FilesMatch "(?i)^(config|config\.local)\.php$">
+    Require all denied
+</FilesMatch>
+RedirectMatch 403 ^/includes/.*$
+
+RewriteEngine On
+
+# --- A2A discovery: serve the dynamic (deploy-correct) agent card at the standard path ---
+RewriteRule ^\.well-known/agent\.json$ /api/agent-card.php [L]
+
+# --- Basic security headers ---
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
